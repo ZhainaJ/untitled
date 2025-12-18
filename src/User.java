@@ -1,58 +1,41 @@
-public class User {
+public class User extends SocialItem_PC {
+
     private int id;
     private String username;
-    private String email;
-    private int followersCount;
 
-    public User(int id, String username, String email) {
+    public User(int id, String username) {
         this.id = id;
         this.username = username;
-        this.email = email;
-        this.followersCount = 0;
-    }
-
-
-    public User(int id, String bob, String mail) {
     }
 
     public int getId() {
         return id;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public String getUsername() {
         return username;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    @Override
+    public void display() {
+        System.out.println(id + ", " + username);
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public int getFollowersCount() {
-        return followersCount;
-    }
-
-    public void follow(){
-        followersCount++;
-    }
     @Override
     public String toString() {
-        return "User{id=" + id +
-                ", username='" + username + '\'' +
-                ", email='" + email + '\'' +
-                ", followers=" + followersCount + '}';
+        return id + ", " + username;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof User)) return false;
 
+        User other = (User) obj;
+        return id == other.id;
+    }
+    @Override
+    public int hashCode() {
+        return id;
+    }
 }

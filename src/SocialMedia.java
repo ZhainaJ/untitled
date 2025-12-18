@@ -1,28 +1,55 @@
+import java.util.Scanner;
+
 public class SocialMedia {
-    public static void main(String[] args){
-        User user1= new User(1,"ali","ali@gmail.com");
-        User user2=new User(2,"bob","bob@gmail.com");
 
-        user1.follow();
-        user1.follow();
-        user2.follow();
+    public static void main(String[] args) {
 
-        Post post1=new Post(101,"Hello!",user1);
-        Post post2=new Post(102,"My last Post",user2);
+        Scanner scanner = new Scanner(System.in);
+        Post[] posts = {
+                new Post(1, "Hello", 10),
+                new Post(2, "Java", 30),
+                new Post(3, "Social Media", 20)
+        };
 
-        post1.likePost();
-        post2.likePost();
-        post2.likePost();
+        SocialItem_PC item1 = new User(1, "zhaina");
+        SocialItem_PC item2 = new Post(4, "Polymorphism", 15);
 
-        System.out.println(user1);
-        System.out.println(user2);
-        System.out.println(post1);
-        System.out.println(post2);
+        item1.display();
+        item2.display();
 
-        if (user1.getFollowersCount() > user2.getFollowersCount()) {
-            System.out.println(user1.getUsername() + " has more followers than " + user2.getUsername());
-        } else {
-            System.out.println(user2.getUsername() + " has more followers than " + user1.getUsername());
+        System.out.print("Enter likes to search: ");
+        int searchLikes = scanner.nextInt();
+
+        for (int i = 0; i < posts.length; i++) {
+            if (posts[i].getLikes() == searchLikes) {
+                System.out.println("Found: " + posts[i]);
+            }
         }
+
+        // Filtering (likes > 15)
+        System.out.println("Filtered posts (likes > 15):");
+        for (int i = 0; i < posts.length; i++) {
+            if (posts[i].getLikes() > 15) {
+                System.out.println(posts[i]);
+            }
+        }
+
+        // Sorting (by likes – simple bubble sort)
+        for (int i = 0; i < posts.length - 1; i++) {
+            for (int j = 0; j < posts.length - 1; j++) {
+                if (posts[j].getLikes() > posts[j + 1].getLikes()) {
+                    Post temp = posts[j];
+                    posts[j] = posts[j + 1];
+                    posts[j + 1] = temp;
+                }
+            }
+        }
+
+        System.out.println("Sorted posts by likes:");
+        for (int i = 0; i < posts.length; i++) {
+            System.out.println(posts[i]);
+        }
+
+        scanner.close();
     }
 }

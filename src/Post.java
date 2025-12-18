@@ -1,48 +1,42 @@
-public class Post {
-    private int postID;
-    private int likes;
+public class Post extends SocialItem_PC {
+
+    private int id;
     private String content;
-    private User author;
+    private int likes;
 
-    public Post(int postID, String content, User author) {
-        this.postID = postID;
+    public Post(int id, String content, int likes) {
+        this.id = id;
         this.content = content;
-        this.likes = 0;
-        this.author = author;
-
-    }
-
-    public int getPostID() {
-        return postID;
-    }
-
-    public void setPostID(int postID) {
-        this.postID = postID;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
+        this.likes = likes;
     }
 
     public int getLikes() {
         return likes;
     }
 
-    public User getAuthor() {
-        return author;
+    @Override
+    public void display() {
+        System.out.println(id + ", " + content + ", " + likes);
     }
 
-    public void likePost() {
-        likes++;
-    }
-
+    @Override
     public String toString() {
-        return "Post{id=" + postID + ", content='" + content + '\'' + ", likes=" + likes + ",author=" + auther.getUsername() + '}';
+        return id + ", " + content + ", " + likes;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Post)) return false;
+
+        Post other = (Post) obj;
+        return id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return id;
+    }
 }
+
 
