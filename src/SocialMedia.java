@@ -26,7 +26,6 @@ public class SocialMedia {
             }
         }
 
-        // Filtering (likes > 15)
         System.out.println("Filtered posts (likes > 15):");
         for (int i = 0; i < posts.length; i++) {
             if (posts[i].getLikes() > 15) {
@@ -34,7 +33,6 @@ public class SocialMedia {
             }
         }
 
-        // Sorting (by likes – simple bubble sort)
         for (int i = 0; i < posts.length - 1; i++) {
             for (int j = 0; j < posts.length - 1; j++) {
                 if (posts[j].getLikes() > posts[j + 1].getLikes()) {
@@ -51,5 +49,10 @@ public class SocialMedia {
         }
 
         scanner.close();
+
+        UserDB_create.createUser("zhaina", "zhaina@mail.com");
+        UserDB_create.readUsersSortedByName();
+        UserDB_create.updateUser(1, "new@mail.com");
+        UserDB_create.deleteUser(1);
     }
 }

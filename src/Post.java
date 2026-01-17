@@ -1,13 +1,18 @@
+import java.util.Objects;
+
 public class Post extends SocialItem_PC {
 
     private int id;
     private String content;
     private int likes;
+    private int userId;
+
 
     public Post(int id, String content, int likes) {
         this.id = id;
         this.content = content;
         this.likes = likes;
+        this.userId = userId;
     }
 
     public int getLikes() {
@@ -35,7 +40,7 @@ public class Post extends SocialItem_PC {
 
     @Override
     public int hashCode() {
-        return id;
+        return Objects.hash(id);
     }
 }
 

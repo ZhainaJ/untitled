@@ -1,11 +1,13 @@
+import java.util.Objects;
+
 public class User extends SocialItem_PC {
 
     private int id;
     private String username;
 
-    public User(int id, String username) {
-        this.id = id;
-        this.username = username;
+    public User(int id,String username){
+        this.id=id;
+        this.username=username;
     }
 
     public int getId() {
@@ -29,13 +31,13 @@ public class User extends SocialItem_PC {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
+
         if (!(obj instanceof User)) return false;
 
-        User other = (User) obj;
-        return id == other.id;
+         User other = (User) obj  ;
+        return id==other.id;
     }
-    @Override
-    public int hashCode() {
-        return id;
+    @Override public int hashCode() {
+        return Objects.hash(id);
     }
 }
