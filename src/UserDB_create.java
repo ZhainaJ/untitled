@@ -8,7 +8,7 @@ import java.sql.*;
 
 public class UserDB_create {
     public static void createUser(String username, String email) {
-        String sql = "INSERT INTO users(username, email) VALUES (?, ?)";
+        String sql = "INSERT INTO users_socialmedia(username, email) VALUES (?, ?)";
         try (Connection conn = db_connection_class.connect();
          PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -21,7 +21,7 @@ public class UserDB_create {
     }
 
     public static void readUsersSortedByName() {
-        String sql = "SELECT * FROM users ORDER BY username ASC";
+        String sql = "SELECT * FROM users_socialmedia ORDER BY username ASC";
 
         try (
                 Connection conn = db_connection_class.connect();
@@ -40,14 +40,14 @@ public class UserDB_create {
         }
     }
 
-    public static void updateUser(int id, String email) {
-        String sql = "UPDATE users SET email = ? WHERE id = ?";
+    public static void updateUser(String username, String email) {
+        String sql = "UPDATE users_socialmedia SET email = ? WHERE username = ?";
 
         try (Connection conn = db_connection_class.connect();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, email);
-            ps.setInt(2, id);
+            ps.setString(2, username);
             ps.executeUpdate();
 
         } catch (Exception e) {
@@ -56,7 +56,7 @@ public class UserDB_create {
     }
 
     public static void deleteUser(int id) {
-        String sql = "DELETE FROM users WHERE id = ?";
+        String sql = "DELETE FROM users_socialmedia WHERE id = ?";
 
         try (Connection conn = db_connection_class.connect();
              PreparedStatement ps = conn.prepareStatement(sql)) {

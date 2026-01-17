@@ -8,25 +8,30 @@ public class Post extends SocialItem_PC {
     private int userId;
 
 
-    public Post(int id, String content, int likes) {
+    public Post(int id, String content, int likes, int userId) {
         this.id = id;
         this.content = content;
         this.likes = likes;
         this.userId = userId;
     }
 
+
     public int getLikes() {
         return likes;
     }
 
+    public int getUserId() {
+        return userId;
+    }
+
     @Override
     public void display() {
-        System.out.println(id + ", " + content + ", " + likes);
+        System.out.println(id + ", " + content + ", " + likes+","+userId);
     }
 
     @Override
     public String toString() {
-        return id + ", " + content + ", " + likes;
+        return id + ", " + content + ", " + likes+","+userId;
     }
 
     @Override
