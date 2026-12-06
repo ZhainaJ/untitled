@@ -1,10 +1,8 @@
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.Statement;
 import java.sql.ResultSet;
-import java.sql.*;
-
-
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class UserDB_create {
     public static void createUser(String username, String email) {
@@ -15,8 +13,9 @@ public class UserDB_create {
         ps.setString(1, username);
         ps.setString(2, email);
         ps.executeUpdate();
-        } catch (Exception e) {
-        e.printStackTrace();
+        System.out.println("Done.");
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 
@@ -35,8 +34,8 @@ public class UserDB_create {
                                 rs.getString("email")
                 );
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 
@@ -48,10 +47,11 @@ public class UserDB_create {
 
             ps.setString(1, email);
             ps.setString(2, username);
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
+            System.out.println(rows > 0 ? "Done." : "Nothing changed: no matching record.");
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 
@@ -62,10 +62,11 @@ public class UserDB_create {
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
+            System.out.println(rows > 0 ? "Done." : "Nothing changed: no matching record.");
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 

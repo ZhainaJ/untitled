@@ -2,6 +2,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class PostDB_create {
 
@@ -17,10 +18,11 @@ public class PostDB_create {
             ps.setInt(2, likes);
             ps.setInt(3, userId);
 
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
+            System.out.println(rows > 0 ? "Done." : "Nothing changed: no matching record.");
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 
@@ -41,8 +43,8 @@ public class PostDB_create {
                                 rs.getInt("user_id")
                 );
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 
@@ -57,10 +59,11 @@ public class PostDB_create {
             ps.setInt(1, likes);
             ps.setInt(2, id);
 
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
+            System.out.println(rows > 0 ? "Done." : "Nothing changed: no matching record.");
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 
@@ -73,10 +76,11 @@ public class PostDB_create {
                 PreparedStatement ps = conn.prepareStatement(sql)
         ) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
+            System.out.println(rows > 0 ? "Done." : "Nothing changed: no matching record.");
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 }

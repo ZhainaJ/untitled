@@ -2,6 +2,31 @@ import java.util.Scanner;
 
 public class SocialMedia {
 
+    /** Reads a whole number; asks again instead of crashing on letters. */
+    static int readInt(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = scanner.nextLine().trim();
+            try {
+                return Integer.parseInt(line);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number.");
+            }
+        }
+    }
+
+    /** Reads a non-empty line of text. */
+    static String readText(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = scanner.nextLine().trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+            System.out.println("This field cannot be empty.");
+        }
+    }
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -19,8 +44,7 @@ public class SocialMedia {
         item1.display();
         item2.display();
 
-        System.out.print("Enter likes to search: ");
-        int searchLikes = scanner.nextInt();
+        int searchLikes = readInt(scanner, "Enter likes to search: ");
 
         for (int i = 0; i < posts.length; i++) {
             if (posts[i].getLikes() == searchLikes) {
@@ -36,7 +60,7 @@ public class SocialMedia {
         }
 
         for (int i = 0; i < posts.length - 1; i++) {
-            for (int j = 0; j < posts.length - 1; j++) {
+            for (int j = 0; j < posts.length - 1 - i; j++) {   // last i items are already sorted
                 if (posts[j].getLikes() > posts[j + 1].getLikes()) {
                     Post temp = posts[j];
                     posts[j] = posts[j + 1];
@@ -65,18 +89,14 @@ public class SocialMedia {
             System.out.println("8. Delete Post");
             System.out.println("0. Exit");
 
-            System.out.print("Choose option: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine(); // clear buffer
+            int choice = readInt(scanner, "Choose option: ");
 
             switch (choice) {
 
                 case 1 -> {
-                    System.out.print("Username: ");
-                    String username = scanner.nextLine();
+                    String username = readText(scanner, "Username: ");
 
-                    System.out.print("Email: ");
-                    String email = scanner.nextLine();
+                    String email = readText(scanner, "Email: ");
 
                     UserDB_create.createUser(username, email);
                 }
@@ -84,32 +104,26 @@ public class SocialMedia {
                 case 2 -> UserDB_create.readUsersSortedByName();
 
                 case 3 -> {
-                    System.out.print("Enter username: ");
-                    String username = scanner.nextLine();
+                    String username = readText(scanner, "Enter username: ");
 
-                    System.out.print("Enter new email: ");
-                    String email = scanner.nextLine();
+                    String email = readText(scanner, "Enter new email: ");
 
                     UserDB_create.updateUser(username, email);
 
                 }
 
                 case 4 -> {
-                    System.out.print("User ID to delete: ");
-                    int id = scanner.nextInt();
+                    int id = readInt(scanner, "User ID to delete: ");
 
                     UserDB_create.deleteUser(id);
                 }
 
                 case 5 -> {
-                    System.out.print("Post content: ");
-                    String content = scanner.nextLine();
+                    String content = readText(scanner, "Post content: ");
 
-                    System.out.print("Likes: ");
-                    int likes = scanner.nextInt();
+                    int likes = readInt(scanner, "Likes: ");
 
-                    System.out.print("User ID: ");
-                    int userId = scanner.nextInt();
+                    int userId = readInt(scanner, "User ID: ");
 
                     PostDB_create.createPost(content, likes, userId);
                 }
@@ -117,18 +131,15 @@ public class SocialMedia {
                 case 6 -> PostDB_create.readPostsSortedByLikes();
 
                 case 7 -> {
-                    System.out.print("Post ID: ");
-                    int postId = scanner.nextInt();
+                    int postId = readInt(scanner, "Post ID: ");
 
-                    System.out.print("New likes: ");
-                    int likes = scanner.nextInt();
+                    int likes = readInt(scanner, "New likes: ");
 
                     PostDB_create.updatePostLikes(postId, likes);
                 }
 
                 case 8 -> {
-                    System.out.print("Post ID to delete: ");
-                    int postId = scanner.nextInt();
+                    int postId = readInt(scanner, "Post ID to delete: ");
 
                     PostDB_create.deletePost(postId);
                 }
